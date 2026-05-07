@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>金玉 - 豪華きんたま劇場</title>
+<meta property="og:title" content="金玉 - 豪華きんたま劇場">
+<meta property="og:description" content="きんたまが豪華に動き回るだけのサイト">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yu08083.github.io/kintama/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Noto Serif JP','Yu Mincho','MS Mincho',serif}
+#kt-stage{--r1:22vmin;--r2:31vmin;--main:14vmin;--crown:7vmin;--ring:38vmin;position:fixed;inset:0;width:100vw;height:100vh;background:radial-gradient(ellipse at center,#3a2410 0%,#1a0d05 60%,#000 100%);overflow:hidden}
+#kt-stage *{box-sizing:border-box}
+@keyframes kt-pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.15)}}
+@keyframes kt-orbit1{from{transform:rotate(0) translateX(var(--r1)) rotate(0)}to{transform:rotate(360deg) translateX(var(--r1)) rotate(-360deg)}}
+@keyframes kt-orbit2{from{transform:rotate(0) translateX(var(--r2)) rotate(0)}to{transform:rotate(-360deg) translateX(var(--r2)) rotate(360deg)}}
+@keyframes kt-spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes kt-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-3vmin) rotate(8deg)}}
+@keyframes kt-bounce{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(6%,-4vmin) scale(1.15)}50%{transform:translate(-4%,-6vmin) scale(.9)}75%{transform:translate(-6%,-2vmin) scale(1.08)}}
+@keyframes kt-rainbow{0%{color:#ff3b30}16%{color:#ff9500}33%{color:#ffcc00}50%{color:#34c759}66%{color:#00c7be}83%{color:#5856d6}100%{color:#ff2d55}}
+@keyframes kt-sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+@keyframes kt-shoot{0%{transform:translate(-10vmax,-10vmax) rotate(45deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(120vmax,120vmax) rotate(45deg);opacity:0}}
+@keyframes kt-shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes kt-ring{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+@keyframes kt-crown-bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+@keyframes kt-fs-glow{0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,.4)}50%{box-shadow:0 0 0 8px rgba(255,215,0,0)}}
+@keyframes kt-bar-shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.kt-bar{position:fixed;top:12px;left:12px;right:12px;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+.kt-url{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,215,0,.5);border-radius:999px;color:#ffd700;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:clamp(11px,1.6vmin,14px);text-decoration:none;font-weight:600;letter-spacing:.02em;transition:transform .2s,background .2s}
+.kt-url:hover{transform:translateY(-1px);background:rgba(255,215,0,.15)}
+.kt-url::before{content:'⛓';font-size:.9em}
+.kt-actions{pointer-events:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kt-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;height:38px;border-radius:999px;border:1.5px solid #ffd700;background:linear-gradient(135deg,rgba(255,215,0,.15),rgba(255,140,0,.1));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#ffd700;font-family:'Noto Sans JP','Hiragino Sans',sans-serif;font-size:clamp(12px,1.7vmin,15px);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+.kt-btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(255,215,0,.3),rgba(255,140,0,.2));box-shadow:0 4px 16px rgba(255,215,0,.4)}
+.kt-btn:active{transform:translateY(0) scale(.97)}
+.kt-btn-tweet{background:linear-gradient(135deg,#ff6b9d,#ff1493);border-color:#fff;color:#fff;animation:kt-fs-glow 2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,107,157,.4)}
+.kt-btn-tweet:hover{background:linear-gradient(135deg,#ff85b5,#ff3da5);box-shadow:0 4px 16px rgba(255,20,147,.6)}
+.kt-btn-icon{width:38px;height:38px;padding:0;font-size:18px}
+.kt-main{position:absolute;top:50%;left:50%;display:inline-flex;align-items:center;gap:clamp(4px,1.5vmin,12px);animation:kt-pulse 1.4s ease-in-out infinite;z-index:10;white-space:nowrap}
+.kt-kanji{font-size:var(--main);font-weight:900;background:linear-gradient(45deg,#ffd700,#fff7c0,#ffae00,#fff,#ffd700,#b8860b,#ffd700);background-size:400% 400%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:kt-shine 3s linear infinite;letter-spacing:.05em;line-height:1;filter:drop-shadow(0 0 16px rgba(255,215,0,.5))}
+.kt-crown{font-size:var(--crown);line-height:1;animation:kt-crown-bob 1.6s ease-in-out infinite;filter:drop-shadow(0 0 8px #ffd700)}
+.kt-crown.r{animation-delay:-.8s}
+.kt-orbit-wrap{position:absolute;top:50%;left:50%;width:0;height:0}
+.kt-orbiter{position:absolute;font-size:clamp(14px,3.5vmin,32px);font-weight:800;color:#ffd700;text-shadow:0 0 10px #ffae00,0 0 20px #ff8c00;white-space:nowrap}
+.kt-fly{position:absolute;font-size:clamp(13px,3vmin,26px);font-weight:800;text-shadow:0 0 8px currentColor,0 0 16px currentColor;white-space:nowrap;animation:kt-rainbow 2s linear infinite,kt-bounce 4s ease-in-out infinite}
+.kt-spinner{position:absolute;font-size:clamp(20px,5vmin,42px);font-weight:900;color:#fff7c0;text-shadow:0 0 12px #ffd700,0 0 24px #ff8c00;animation:kt-spin 3s linear infinite;white-space:nowrap}
+.kt-floater{position:absolute;font-size:clamp(15px,3.5vmin,30px);font-weight:800;color:#ffe55c;text-shadow:0 0 10px #ffae00;animation:kt-float 2.5s ease-in-out infinite;white-space:nowrap}
+.kt-sparkle{position:absolute;width:6px;height:6px;background:#fff;border-radius:50%;box-shadow:0 0 8px #fff,0 0 16px #ffd700;animation:kt-sparkle 1.5s ease-in-out infinite;pointer-events:none}
+.kt-shoot{position:absolute;width:clamp(80px,15vmin,200px);height:2px;background:linear-gradient(90deg,transparent,#ffd700,#fff,transparent);animation:kt-shoot 3s linear infinite}
+.kt-ring{position:absolute;top:50%;left:50%;width:var(--ring);height:var(--ring);border:2px solid #ffd700;border-radius:50%;animation:kt-ring 2s ease-out infinite;z-index:5;pointer-events:none}
+.kt-frame{position:fixed;inset:8px;border:2px solid transparent;border-radius:8px;background:linear-gradient(45deg,#ffd700,#b8860b,#ffd700,#fff7c0,#ffd700) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:kt-shine 4s linear infinite;background-size:300% 300%;pointer-events:none;z-index:50}
+@media(max-width:480px){
+  .kt-bar{top:8px;left:8px;right:8px;gap:6px}
+  .kt-btn{padding:6px 10px;height:34px;font-size:12px}
+  .kt-btn-icon{width:34px;height:34px}
+  .kt-url{padding:6px 10px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div id="kt-stage">
+<div class="kt-frame"></div>
+<div class="kt-ring"></div>
+<div class="kt-ring" style="animation-delay:.5s"></div>
+<div class="kt-ring" style="animation-delay:1s"></div>
+<div class="kt-ring" style="animation-delay:1.5s"></div>
+<div class="kt-orbit-wrap">
+<div class="kt-orbiter" style="animation:kt-orbit1 6s linear infinite">きんたま</div>
+<div class="kt-orbiter" style="animation:kt-orbit1 6s linear infinite;animation-delay:-2s;color:#ff6b9d;text-shadow:0 0 10px #ff1493">きんたま</div>
+<div class="kt-orbiter" style="animation:kt-orbit1 6s linear infinite;animation-delay:-4s;color:#7fffd4;text-shadow:0 0 10px #00ced1">きんたま</div>
+<div class="kt-orbiter" style="animation:kt-orbit2 8s linear infinite;color:#ff6347">きんたま</div>
+<div class="kt-orbiter" style="animation:kt-orbit2 8s linear infinite;animation-delay:-2.6s;color:#dda0dd">きんたま</div>
+<div class="kt-orbiter" style="animation:kt-orbit2 8s linear infinite;animation-delay:-5.3s;color:#98fb98">きんたま</div>
+</div>
+<div class="kt-main">
+<span class="kt-crown">👑</span>
+<span class="kt-kanji">金玉</span>
+<span class="kt-crown r">👑</span>
+</div>
+<div class="kt-fly" style="top:14%;left:8%;animation-delay:0s">きんたま</div>
+<div class="kt-fly" style="top:18%;right:10%;animation-delay:.3s">きんたま</div>
+<div class="kt-fly" style="bottom:16%;left:12%;animation-delay:.6s">きんたま</div>
+<div class="kt-fly" style="bottom:10%;right:8%;animation-delay:.9s">きんたま</div>
+<div class="kt-fly" style="top:16%;left:42%;animation-delay:1.2s">きんたま</div>
+<div class="kt-fly" style="bottom:12%;left:44%;animation-delay:1.5s">きんたま</div>
+<div class="kt-spinner" style="top:24%;left:22%">きんたま</div>
+<div class="kt-spinner" style="top:24%;right:22%;animation-direction:reverse;animation-duration:4s">きんたま</div>
+<div class="kt-spinner" style="bottom:24%;left:25%;animation-duration:5s">きんたま</div>
+<div class="kt-spinner" style="bottom:24%;right:25%;animation-direction:reverse;animation-duration:3.5s">きんたま</div>
+<div class="kt-floater" style="top:38%;left:3%">きんたま</div>
+<div class="kt-floater" style="top:38%;right:3%;animation-delay:1s">きんたま</div>
+<div class="kt-floater" style="top:54%;left:5%;animation-delay:.5s;color:#ff6b9d">きんたま</div>
+<div class="kt-floater" style="top:54%;right:5%;animation-delay:1.5s;color:#7fffd4">きんたま</div>
+<div class="kt-shoot" style="top:0;left:0"></div>
+<div class="kt-shoot" style="top:20%;left:0;animation-delay:1s"></div>
+<div class="kt-shoot" style="top:40%;left:0;animation-delay:2s"></div>
+</div>
+<div class="kt-bar">
+<a class="kt-url" href="https://yu08083.github.io/kintama/" target="_blank" rel="noopener">yu08083.github.io/kintama</a>
+<div class="kt-actions">
+<a class="kt-btn" href="https://twitter.com/intent/follow?screen_name=yu_" target="_blank" rel="noopener">𝕏 @yu_ をフォロー</a>
+<a class="kt-btn kt-btn-tweet" href="https://twitter.com/intent/tweet?text=%E3%81%8A%E3%81%8D%E3%82%93%E3%81%9F%E3%81%BE%EF%BC%81&url=https%3A%2F%2Fyu08083.github.io%2Fkintama%2F" target="_blank" rel="noopener">おきんたま！と呟く</a>
+<button class="kt-btn kt-btn-icon" id="kt-fs-btn" aria-label="フルスクリーン" title="フルスクリーン">⛶</button>
+</div>
+</div>
+<script>
+(function(){
+const stage=document.getElementById('kt-stage');
+const btn=document.getElementById('kt-fs-btn');
+btn.addEventListener('click',()=>{
+const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+if(fsEl){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+else{const req=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(req)req.call(document.documentElement).catch(()=>{})}
+});
+const W=window.innerWidth;
+const isSmall=W<480;
+for(let i=0;i<(isSmall?30:60);i++){
+const s=document.createElement('div');
+s.className='kt-sparkle';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.animationDelay=(Math.random()*1.5)+'s';
+s.style.animationDuration=(.8+Math.random()*1.5)+'s';
+stage.appendChild(s);
+}
+const colors=['#ffd700','#ff6b9d','#7fffd4','#dda0dd','#ff6347','#98fb98','#ffae00','#fff'];
+const count=isSmall?8:14;
+for(let i=0;i<count;i++){
+const k=document.createElement('div');
+k.textContent='きんたま';
+const fs=isSmall?(11+Math.random()*9):(15+Math.random()*18);
+k.style.cssText=`position:absolute;font-size:${fs}px;font-weight:900;color:${colors[i%colors.length]};text-shadow:0 0 8px currentColor;pointer-events:none;left:${10+Math.random()*70}%;top:${15+Math.random()*65}%;white-space:nowrap;`;
+const dur=(3+Math.random()*4).toFixed(1);
+const dxp=((Math.random()*2-1)*22).toFixed(0);
+const dyp=((Math.random()*2-1)*22).toFixed(0);
+const rot=(Math.random()*720-360).toFixed(0);
+const name='ktw'+i+'_'+Date.now().toString(36);
+const style=document.createElement('style');
+style.textContent=`@keyframes ${name}{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(${dxp}vmin,${dyp}vmin) rotate(${rot}deg)}50%{transform:translate(${-dxp}vmin,${dyp}vmin) rotate(${-rot}deg)}75%{transform:translate(${dxp}vmin,${-dyp}vmin) rotate(${rot/2}deg)}}`;
+document.head.appendChild(style);
+k.style.animation=`${name} ${dur}s ease-in-out infinite`;
+stage.appendChild(k);
+}
+})();
+</script>
+</body>
+</html>
